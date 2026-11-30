@@ -17,4 +17,14 @@ If the game runs as administrator, run the spike as administrator too, because W
 
 ## Answer
 
-<!-- Fill in per game: worked yes/no, key used, admin needed. -->
+**ETS2/ATS: yes** (2026-11-30, Euro Truck Simulator 2 on Steam, bare-metal Windows 11 24H2 build 26100, Windows keyboard layout Portuguese (Brazil ABNT), default bindings).
+
+| Scan code | ETS2 default action | Result |
+|---|---|---|
+| `26` (L) | Headlights | fired once |
+| `1a` | Left indicator | fired once |
+| `1b` | Right indicator | fired once |
+
+ETS2 reads the physical key position: on the ABNT layout, scan code `1a` is the `´` key, not `[`, and it still triggered the left indicator. So for ETS2 the program can send the scan codes of the game's default bindings whatever the user's keyboard layout is.
+
+Still pending: Forza/NFS, Assetto Corsa/BeamNG/F1 and GTA.
