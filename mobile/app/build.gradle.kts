@@ -23,6 +23,9 @@ android {
         warningsAsErrors = true
         // lifecycle-runtime ships lint checks built for another lint version; not ours to fix.
         disable += "ObsoleteLintCustomCheck"
+        // "A newer version is available" turns into an error with warningsAsErrors, so CI
+        // would break whenever Gradle, AGP or a library ships a release. Bump versions on purpose instead.
+        disable += setOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable")
     }
 }
 
