@@ -173,8 +173,8 @@ Todas se respondem com um teste rápido (spike) no seu PC antes de escrever o re
 | Q2 | No modo XBOX, os botões traseiros L4/R4 só copiam um botão existente, então o PC não os distingue. Qual botão vira a camada? | R11 | **Respondida e testada: plano A funciona** (30/nov, GameSir Connect 1.16.7, firmware 8201). No app da GameSir, L4/R4 viram uma macro LB+RB+R3 e o programa decodifica essa "assinatura" como camada. A macro precisa ter os três botões começando juntos (intervalo 0 ms), a mesma duração e **Loop ligado**: assim o acorde se repete enquanto o botão está segurado, com buracos de 4–9 ms, e para ao soltar. Sem Loop, a macro toca uma sequência de tempo fixo e não serve. O programa deve tratar buracos de até ~20 ms como "ainda segurado" | usar View (Back) como camada |
 | Q3 | O Nova 2 Lite no dongle aceita vibração enviada pelo PC (XInputSetState)? | R7, R14 | **Respondida e testada: sim.** O autor já sente vibração em jogos no PC pelo dongle no modo XBOX, e em 30/nov um `XInputSetState` direto (forte e fraco) foi sentido no Nova (`spikes/dual-boot-check.ps1`) | aviso só na GUI e no celular |
 | Q4 | O ViGEmBus ainda é mantido e funciona no Windows atual? | R4 | **Respondida e testada:** não é mantido (arquivado em nov/2023), mas a versão 1.17+ funciona no Windows 10/11 (testado em 24/nov com a 1.21.442 no Windows 11 26H2: controle visível no XInput e vibração recebida pelo programa) e o Sunshine ainda depende dele em 2026. Decisão no ADR 0002 | Virtual HID Driver (LizardByte, pago, sem Xbox 360) ou VIIPER (DS4Windows 5, em RC) |
-| Q5 | Teclas enviadas pelo programa (SendInput) chegam a ETS2, Forza, BeamNG e GTA? | R11, R12 | **Plano A (decidido):** `SendInput` com `KEYEVENTF_SCANCODE` (jogos com DirectInput ignoram teclas virtuais). **ETS2 testado: funciona** (30/nov, Windows 11 24H2 sem VM, teclado ABNT): farol (`26`) e setas (`1a`/`1b`) dispararam com os atalhos padrão; o jogo lê a posição física da tecla, então o layout do teclado não importa. Falta confirmar Forza/NFS, Assetto Corsa/BeamNG/F1 e GTA | teclas virtuais, ou driver de teclado virtual |
-| Q6 | Algum jogo com modo online/anti-cheat bloqueia controle virtual ou teclas simuladas? | jogos-alvo | testar GTA e Forza online (**online é requisito**, não opcional). Pesquisa: GTA Online usa BattlEye desde set/2024; nenhum relato encontrado de ban por ViGEm/DS4Windows (ausência de evidência, não garantia). **Teste adiado para o fim da fase 1** | usar só no modo offline nos jogos que bloquearem |
+| Q5 | Teclas enviadas pelo programa (SendInput) chegam a ETS2, Forza, BeamNG e GTA? | R11, R12 | **Plano A (decidido):** `SendInput` com `KEYEVENTF_SCANCODE` (jogos com DirectInput ignoram teclas virtuais). **ETS2 testado: funciona** (30/nov, Windows 11 24H2 sem VM, teclado ABNT): farol (`26`) e setas (`1a`/`1b`) dispararam com os atalhos padrão; o jogo lê a posição física da tecla, então o layout do teclado não importa. Forza/NFS, Assetto Corsa/BeamNG/F1 e GTA ficam para a fase 3 (#23) | teclas virtuais, ou driver de teclado virtual |
+| Q6 | Algum jogo com modo online/anti-cheat bloqueia controle virtual ou teclas simuladas? | jogos-alvo | testar GTA e Forza online (**online é requisito**, não opcional). Pesquisa: GTA Online usa BattlEye desde set/2024; nenhum relato encontrado de ban por ViGEm/DS4Windows (ausência de evidência, não garantia). **Teste adiado para a fase 3** (#23) | usar só no modo offline nos jogos que bloquearem |
 | Q7 | GUI em egui (Rust puro) ou Tauri (web + Rust)? | R9 | **Respondida: egui.** Prioridade é desempenho e peso: sem webview, binário único. A identidade visual entra via tema do egui | — |
 
 Riscos que não bloqueiam: o firewall do Windows vai pedir permissão na primeira vez (porta UDP); o suporte barato pode deixar o celular solto e gerar tremida no ângulo (zona morta e filtro no R5 compensam); Wi-Fi 2,4 GHz congestionado aumenta a latência (a GUI deve mostrar isso).
@@ -185,4 +185,13 @@ Sem prazo: é hobby. A ordem importa mais que as datas, porque os testes da fase
 
 &#91;embedded content: fases · 4 fases, 3 marcos, sem datas (hobby)\]
 
-Cada marco é o critério para passar de fase. A fase 1 já é jogável no Forza com os botões repassados direto; os combos e a GUI chegam na fase 2.
+Cada marco é o critério para passar de fase. A fase 1 já é jogável no ETS2 com os botões repassados direto; os combos e a GUI chegam na fase 2. O desenvolvimento foca no ETS2; os outros jogos são validados na fase 3.
+
+| Fase | Entrega | Marco para passar |
+| --- | --- | --- |
+| 0 | testes rápidos (Q1–Q5, Q7) | testes passam ou plano B escolhido |
+| 1 | primeiro jogável, R1–R8 (épicos #14–#17) | ETS2 com um único controle visível e direção ok |
+| 2 | v1 completa, R9–R14 (épicos #18–#22) | 1 h de ETS2 sem tocar no teclado |
+| 3 | validação nos outros jogos: resto da Q5 e Q6 (épico #23) | 4 de 4 grupos de jogos |
+
+O P2 (R15–R18) fica para depois.
